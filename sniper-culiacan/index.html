@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Sniper CUL" />
+  <title>Sniper Culiacán</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- SCREEN: INTRO -->
+<div id="screen-intro" class="screen active">
+  <div class="intro-bg">
+    <div class="scanlines"></div>
+    <div class="intro-content">
+      <div class="logo-title">
+        <span class="logo-sin">SIN</span><span class="logo-aloa">ALOA</span>
+        <div class="logo-sub">FRANCOTIRADOR</div>
+      </div>
+      <div class="city-skyline">🏙️</div>
+      <p class="intro-text">CULIACÁN, SIN. — La ciudad necesita sus mejores operativos.<br>Elige tu agente y elimina el crimen organizado.</p>
+      <button class="btn-main" onclick="showScreen('screen-select')">▶ INICIAR MISIÓN</button>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN: CHARACTER SELECT -->
+<div id="screen-select" class="screen">
+  <div class="select-header">
+    <button class="btn-back" onclick="showScreen('screen-intro')">← ATRÁS</button>
+    <h2>ELIGE TU AGENTE</h2>
+  </div>
+  <div class="characters-container">
+
+    <div class="char-card" onclick="selectChar('mermas')">
+      <div class="char-avatar mermas-avatar">
+        <div class="avatar-body mermas-body">
+          <div class="helmet">🪖</div>
+          <div class="vest">⬛ 5.7</div>
+          <div class="gear">🔫</div>
+        </div>
+        <div class="char-glow mermas-glow"></div>
+      </div>
+      <div class="char-info">
+        <h3>SEÑORITO<br><span>MERMAS</span></h3>
+        <div class="stats">
+          <div class="stat"><span>SIGILO</span><div class="bar"><div class="fill" style="width:95%"></div></div></div>
+          <div class="stat"><span>PRECISIÓN</span><div class="bar"><div class="fill" style="width:85%"></div></div></div>
+          <div class="stat"><span>TÁCTICA</span><div class="bar"><div class="fill" style="width:90%"></div></div></div>
+        </div>
+        <p class="char-desc">Especialista táctico. Chaleco 5.7, maestro del camuflaje en los techos de Culiacán.</p>
+        <div class="char-badge">UNIDAD ÉLITE</div>
+      </div>
+    </div>
+
+    <div class="char-card" onclick="selectChar('toto')">
+      <div class="char-avatar toto-avatar">
+        <div class="avatar-body toto-body">
+          <div class="glasses">🕶️</div>
+          <div class="chain">📿</div>
+          <div class="tattoo-arm">💪🔴</div>
+        </div>
+        <div class="char-glow toto-glow"></div>
+      </div>
+      <div class="char-info">
+        <h3>MR.<br><span>TOTO</span></h3>
+        <div class="stats">
+          <div class="stat"><span>SIGILO</span><div class="bar"><div class="fill" style="width:60%"></div></div></div>
+          <div class="stat"><span>PRECISIÓN</span><div class="bar"><div class="fill" style="width:99%"></div></div></div>
+          <div class="stat"><span>FUERZA</span><div class="bar"><div class="fill" style="width:100%"></div></div></div>
+        </div>
+        <p class="char-desc">Francotirador de élite. Tatuado, cadena de oro, instinto letal. No falla un disparo.</p>
+        <div class="char-badge" style="background:#c0392b;">OPERATIVO ROJO</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SCREEN: MISSION SELECT -->
+<div id="screen-missions" class="screen">
+  <div class="select-header">
+    <button class="btn-back" onclick="showScreen('screen-select')">← AGENTES</button>
+    <h2 id="mission-agent-name">MISIONES</h2>
+  </div>
+  <div class="agent-strip" id="agent-strip"></div>
+  <div class="missions-list">
+
+    <div class="mission-card" onclick="startMission(0)">
+      <div class="mission-num">01</div>
+      <div class="mission-info">
+        <h4>TECHO DEL MERCADO GARMENDIA</h4>
+        <p>Neutraliza al operador financiero antes de que escape por Zapata.</p>
+        <div class="mission-tags"><span>🏚️ ROOFTOP</span><span>🌙 NOCTURNA</span></div>
+      </div>
+      <div class="mission-diff easy">FÁCIL</div>
+    </div>
+
+    <div class="mission-card locked" onclick="checkLock(1)">
+      <div class="mission-num">02</div>
+      <div class="mission-info">
+        <h4>CAMUFLAJE EN LA LOMITA</h4>
+        <p>Infiltra el cerro sin ser detectado. Elimina 3 vigías del cartel.</p>
+        <div class="mission-tags"><span>🌿 CAMUFLAJE</span><span>☀️ DIURNA</span></div>
+      </div>
+      <div class="mission-diff medium">MEDIO</div>
+    </div>
+
+    <div class="mission-card locked" onclick="checkLock(2)">
+      <div class="mission-num">03</div>
+      <div class="mission-info">
+        <h4>OPERATIVO BOULEVARD</h4>
+        <p>El convoy del jefe pasa por Insurgentes. Tienes 60 segundos.</p>
+        <div class="mission-tags"><span>🚗 CONVOY</span><span>⚡ URGENTE</span></div>
+      </div>
+      <div class="mission-diff hard">DIFÍCIL</div>
+    </div>
+
+    <div class="mission-card locked" onclick="checkLock(3)">
+      <div class="mission-num">04</div>
+      <div class="mission-info">
+        <h4>LA CÚPULA — MISIÓN FINAL</h4>
+        <p>El jefe del cartel está en la azotea del edificio Tres Ríos. Ahora o nunca.</p>
+        <div class="mission-tags"><span>🎯 FINAL</span><span>💀 ÉLITE</span></div>
+      </div>
+      <div class="mission-diff elite">ÉLITE</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SCREEN: GAME -->
+<div id="screen-game" class="screen">
+  <div id="game-hud">
+    <div class="hud-left">
+      <span id="hud-agent">AGENTE</span>
+      <span id="hud-mission">MISIÓN 01</span>
+    </div>
+    <div class="hud-center">
+      <span id="hud-timer">⏱ 60</span>
+    </div>
+    <div class="hud-right">
+      <span id="hud-score">⭐ 0</span>
+      <span id="hud-ammo">🔫 5</span>
+    </div>
+  </div>
+
+  <div id="game-area">
+    <canvas id="game-canvas"></canvas>
+    <div id="scope-overlay">
+      <div id="scope-ring">
+        <div class="scope-cross-h"></div>
+        <div class="scope-cross-v"></div>
+        <div class="scope-dot"></div>
+        <div id="scope-breath"></div>
+      </div>
+    </div>
+    <div id="camouflage-meter" class="hidden">
+      <span>CAMUFLAJE</span>
+      <div class="cam-bar"><div id="cam-fill"></div></div>
+    </div>
+  </div>
+
+  <div id="shot-feedback" class="hidden"></div>
+  <div id="mission-objective"></div>
+</div>
+
+<!-- SCREEN: RESULT -->
+<div id="screen-result" class="screen">
+  <div class="result-content">
+    <div id="result-icon">🎯</div>
+    <h2 id="result-title">MISIÓN COMPLETADA</h2>
+    <p id="result-desc"></p>
+    <div class="result-stats">
+      <div class="rstat"><span>DISPAROS</span><b id="r-shots"></b></div>
+      <div class="rstat"><span>PRECISIÓN</span><b id="r-acc"></b></div>
+      <div class="rstat"><span>PUNTOS</span><b id="r-score"></b></div>
+    </div>
+    <button class="btn-main" onclick="nextMission()">SIGUIENTE MISIÓN →</button>
+    <button class="btn-sec" onclick="showScreen('screen-missions')">VER MISIONES</button>
+  </div>
+</div>
+
+<!-- SCREEN: GAME OVER -->
+<div id="screen-gameover" class="screen">
+  <div class="result-content">
+    <div id="go-icon">💀</div>
+    <h2>OPERACIÓN FALLIDA</h2>
+    <p id="go-desc">El objetivo escapó. Culiacán sigue en peligro.</p>
+    <button class="btn-main" onclick="retryMission()">🔄 REINTENTAR</button>
+    <button class="btn-sec" onclick="showScreen('screen-missions')">← MISIONES</button>
+  </div>
+</div>
+
+<script src="js/game.js"></script>
+</body>
+</html>
